@@ -16,7 +16,7 @@ jobs:
       contents: read
       actions: read
       pull-requests: read
-    uses: blacklanternsecurity/release-workflows/.github/workflows/release-check.yml@4f32510b1cdfe7305aa27daa3f6fd72e4c03c21b # v1.5.0
+    uses: blacklanternsecurity/release-workflows/.github/workflows/release-check.yml@2c89f8fec9414c1912e66f48f951ebc43d7facd4 # v1.5.1
     secrets:
       BLS_RELEASE_PRIVATE_KEY: ${{ secrets.BLS_RELEASE_PRIVATE_KEY }}
 
@@ -40,7 +40,7 @@ jobs:
     needs: [rust, python]
     permissions:
       contents: read
-    uses: blacklanternsecurity/release-workflows/.github/workflows/maturin-wheels.yml@4f32510b1cdfe7305aa27daa3f6fd72e4c03c21b # v1.5.0
+    uses: blacklanternsecurity/release-workflows/.github/workflows/maturin-wheels.yml@2c89f8fec9414c1912e66f48f951ebc43d7facd4 # v1.5.1
     with:
       manylinux: auto
 
@@ -71,7 +71,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: blacklanternsecurity/release-workflows/.github/workflows/crates.yml@4f32510b1cdfe7305aa27daa3f6fd72e4c03c21b # v1.5.0
+    uses: blacklanternsecurity/release-workflows/.github/workflows/crates.yml@2c89f8fec9414c1912e66f48f951ebc43d7facd4 # v1.5.1
     with:
       version: ${{ needs.check.outputs.version }}
 
@@ -80,7 +80,7 @@ jobs:
     if: needs.check.outputs.release == 'true'
     permissions:
       contents: read
-    uses: blacklanternsecurity/release-workflows/.github/workflows/publish.yml@4f32510b1cdfe7305aa27daa3f6fd72e4c03c21b # v1.5.0
+    uses: blacklanternsecurity/release-workflows/.github/workflows/publish.yml@2c89f8fec9414c1912e66f48f951ebc43d7facd4 # v1.5.1
     with:
       tag: ${{ needs.check.outputs.tag }}
       version: ${{ needs.check.outputs.version }}
