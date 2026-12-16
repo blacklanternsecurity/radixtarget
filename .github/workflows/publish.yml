@@ -33,8 +33,6 @@ jobs:
     permissions:
       contents: read
     uses: ./.github/workflows/python-tests.yml # zizmor: ignore[self-repository]
-    secrets:
-      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
   wheels:
     needs: [rust, python]
