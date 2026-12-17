@@ -16,7 +16,12 @@ concurrency:
 
 jobs:
   python:
-    uses: blacklanternsecurity/release-workflows/.github/workflows/python-tests.yml@2c89f8fec9414c1912e66f48f951ebc43d7facd4 # v1.5.1
+    # PILOT ONLY (never merged): release-workflows#41 head, isolated OIDC Codecov upload.
+    # id-token write is the ceiling for the reusable workflow; only its codecov job uses it.
+    permissions:
+      contents: read
+      id-token: write
+    uses: blacklanternsecurity/release-workflows/.github/workflows/python-tests.yml@7fbc04aa9acecc07e764af61ef3975e3e0aec77b # rw#41 pilot
     with:
       pytest-args: --exitfirst --disable-warnings --log-cli-level=DEBUG --cov-report xml:cov.xml --cov=radixtarget .
       coverage: true
