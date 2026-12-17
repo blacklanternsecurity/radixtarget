@@ -16,9 +16,18 @@ concurrency:
 
 jobs:
   python:
-    uses: blacklanternsecurity/release-workflows/.github/workflows/python-tests.yml@2c89f8fec9414c1912e66f48f951ebc43d7facd4 # v1.5.1
+    # PILOT ONLY (never merged): release-workflows#41 head, coverage upload from codecov.yml.
+    uses: blacklanternsecurity/release-workflows/.github/workflows/python-tests.yml@ba179bc69357ffd7d33af16aa54b851718159e9b # rw#41 pilot
     with:
       pytest-args: --exitfirst --disable-warnings --log-cli-level=DEBUG --cov-report xml:cov.xml --cov=radixtarget .
       coverage: true
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+
+  codecov:
+    needs: python
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: read
+      id-token: write
+    uses: blacklanternsecurity/release-workflows/.github/workflows/codecov.yml@ba179bc69357ffd7d33af16aa54b851718159e9b # rw#41 pilot
