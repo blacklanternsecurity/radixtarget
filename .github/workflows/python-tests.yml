@@ -21,7 +21,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: blacklanternsecurity/release-workflows/.github/workflows/python-tests.yml@7fbc04aa9acecc07e764af61ef3975e3e0aec77b # rw#41 pilot
+    uses: blacklanternsecurity/release-workflows/.github/workflows/python-tests.yml@4faa930079c4439f4582c89337ad41e3c995e486 # rw#41 pilot
     with:
       pytest-args: --exitfirst --disable-warnings --log-cli-level=DEBUG --cov-report xml:cov.xml --cov=radixtarget .
       coverage: true
