@@ -13,6 +13,6 @@ concurrency:
 
 jobs:
   rust:
-    uses: blacklanternsecurity/release-workflows/.github/workflows/rust-tests.yml@2c89f8fec9414c1912e66f48f951ebc43d7facd4 # v1.5.1
+    uses: blacklanternsecurity/release-workflows/.github/workflows/rust-tests.yml@f93c0a341e83bbecb9fc09dc2f1606eb01c80926 # v2.0.0
     with:
       cargo-args: --all-features --locked
